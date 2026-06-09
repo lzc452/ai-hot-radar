@@ -1,0 +1,49 @@
+name: AI Hot Radar Daily Build
+
+on:
+  schedule:
+    # 每天 UTC 16:30 执行（北京时间 00:30）
+    - cron: '30 16 * * *'
+  workflow_dispatch: # 支持手动触发
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      REDFOX_API_KEY: ${{ secrets.REDFOX_API_KEY }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+
+    steps:
+      - name: Checkout 代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 执行每日采集
+        run: python run_daily_agent.py
+
+      - name: 验证输出
+        run: |
+          if [ ! -f dist/data/latest.json ]; then
+            echo "错误：latest.json 未生成"
+            exit 1
+          fi
+          echo "latest.json 已生成"
+          cat dist/data/latest.json | python -m json.tool | head -20
+
+      - name: 部署到服务器（可选）
+        if: ${{ secrets.DEPLOY_HOST != '' }}
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: "dist/*"
+          target: "/home/www/aihot"
+          strip_components: 1

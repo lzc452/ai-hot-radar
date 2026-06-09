@@ -1,0 +1,8 @@
+# AI 热点雷达 - Python 依赖
+# 核心功能仅使用 Python 标准库，无需额外安装依赖
+#
+# 如需使用 openai 库替代内置 urllib 调用 LLM：
+# pip install openai
+#
+# 开发调试可选：
+# pip install python-dotenv

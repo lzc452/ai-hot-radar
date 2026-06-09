@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 热点雷达 - 每日 AI 热点聚合</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部导航栏 -->
+<header class="header">
+    <div class="container">
+        <div class="header-inner">
+            <div class="header-brand">
+                <h1 class="logo">🛰️ AI 热点雷达</h1>
+                <p class="subtitle">每日 AI 热点聚合 · 数据驱动的内容洞察</p>
+            </div>
+            <div class="header-date" id="headerDate"></div>
+        </div>
+    </div>
+</header>
+
+<!-- 每日摘要区域 -->
+<section class="summary-section">
+    <div class="container">
+        <h2 class="section-title">📊 今日 AI 热点速览</h2>
+        <div class="stat-cards" id="statCards">
+            <div class="stat-card stat-card--douyin">
+                <div class="stat-card__icon">🎵</div>
+                <div class="stat-card__info">
+                    <span class="stat-card__count" id="statDouyin">--</span>
+                    <span class="stat-card__label">抖音样本数</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card--xhs">
+                <div class="stat-card__icon">📕</div>
+                <div class="stat-card__info">
+                    <span class="stat-card__count" id="statXhs">--</span>
+                    <span class="stat-card__label">小红书灵感数</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card--gzh">
+                <div class="stat-card__icon">📰</div>
+                <div class="stat-card__info">
+                    <span class="stat-card__count" id="statGzh">--</span>
+                    <span class="stat-card__label">公众号爆文数</span>
+                </div>
+            </div>
+            <div class="stat-card stat-card--agent">
+                <div class="stat-card__icon">🤖</div>
+                <div class="stat-card__info">
+                    <span class="stat-card__count" id="statAgent">--</span>
+                    <span class="stat-card__label">Agent 推荐数</span>
+                </div>
+            </div>
+        </div>
+        <div class="daily-summary" id="dailySummary">
+            <p class="daily-summary__text">数据加载中...</p>
+        </div>
+    </div>
+</section>
+
+<!-- Agent 精选推荐 -->
+<section class="recommend-section">
+    <div class="container">
+        <h2 class="section-title">🤖 Agent 精选推荐</h2>
+        <div class="recommend-list" id="recommendList">
+            <div class="loading-placeholder">数据加载中...</div>
+        </div>
+    </div>
+</section>
+
+<!-- 三平台数据面板 -->
+<section class="platform-section">
+    <div class="container">
+        <div class="platform-grid">
+            <!-- 抖音面板 -->
+            <div class="platform-panel platform-panel--douyin">
+                <h3 class="platform-panel__title">
+                    <span class="platform-panel__icon">🎵</span>
+                    抖音热门 AI 视频
+                </h3>
+                <div class="platform-panel__list" id="douyinList">
+                    <div class="loading-placeholder">数据加载中...</div>
+                </div>
+            </div>
+            <!-- 小红书面板 -->
+            <div class="platform-panel platform-panel--xhs">
+                <h3 class="platform-panel__title">
+                    <span class="platform-panel__icon">📕</span>
+                    小红书 AI 爆款笔记
+                </h3>
+                <div class="platform-panel__list" id="xhsList">
+                    <div class="loading-placeholder">数据加载中...</div>
+                </div>
+            </div>
+            <!-- 公众号面板 -->
+            <div class="platform-panel platform-panel--gzh">
+                <h3 class="platform-panel__title">
+                    <span class="platform-panel__icon">📰</span>
+                    公众号 AI 爆文
+                </h3>
+                <div class="platform-panel__list" id="gzhList">
+                    <div class="loading-placeholder">数据加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 在线查询区域 -->
+<section class="query-section">
+    <div class="container">
+        <h2 class="section-title">🔍 在线数据查询</h2>
+        <div class="query-grid" id="queryGrid">
+
+            <!-- 公众号查询：搜索文章 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 搜索文章</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_searchArticle" placeholder="输入关键词搜索文章">
+                        <button class="query-card__btn" onclick="doQuery('searchArticle')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_searchArticle"></div>
+                </div>
+            </div>
+
+            <!-- 公众号查询：搜索公众号 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 搜索公众号</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_searchAccount" placeholder="输入名称搜索公众号">
+                        <button class="query-card__btn" onclick="doQuery('searchAccount')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_searchAccount"></div>
+                </div>
+            </div>
+
+            <!-- 公众号查询：查询文章列表 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 查询文章列表</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_getArticleList" placeholder="输入公众号名称">
+                        <button class="query-card__btn" onclick="doQuery('getArticleList')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_getArticleList"></div>
+                </div>
+            </div>
+
+            <!-- 公众号查询：查询文章详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 查询文章详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_getArticleDetail" placeholder="输入文章 URL">
+                        <button class="query-card__btn" onclick="doQuery('getArticleDetail')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_getArticleDetail"></div>
+                </div>
+            </div>
+
+            <!-- 公众号查询：查询公众号信息 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 查询公众号信息</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_getAccountInfo" placeholder="输入微信号">
+                        <button class="query-card__btn" onclick="doQuery('getAccountInfo')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_getAccountInfo"></div>
+                </div>
+            </div>
+
+            <!-- 公众号查询：查询作品详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--gzh">公众号</span> 查询作品详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_getWorkDetail" placeholder="输入作品 UUID">
+                        <button class="query-card__btn" onclick="doQuery('getWorkDetail')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_getWorkDetail"></div>
+                </div>
+            </div>
+
+            <!-- 抖音查询：查询作品详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--douyin">抖音</span> 查询作品详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_douyinWork" placeholder="输入抖音作品链接或 ID">
+                        <button class="query-card__btn query-card__btn--douyin" onclick="doQuery('douyinWork')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_douyinWork"></div>
+                </div>
+            </div>
+
+            <!-- 抖音查询：查询账号详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--douyin">抖音</span> 查询账号详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_douyinAccount" placeholder="输入抖音账号链接或 ID">
+                        <button class="query-card__btn query-card__btn--douyin" onclick="doQuery('douyinAccount')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_douyinAccount"></div>
+                </div>
+            </div>
+
+            <!-- 小红书查询：查询账号详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--xhs">小红书</span> 查询账号详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_xhsAccount" placeholder="输入小红书账号链接或 ID">
+                        <button class="query-card__btn query-card__btn--xhs" onclick="doQuery('xhsAccount')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_xhsAccount"></div>
+                </div>
+            </div>
+
+            <!-- 小红书查询：查询作品详情 -->
+            <div class="query-card">
+                <h4 class="query-card__title"><span class="tag tag--xhs">小红书</span> 查询作品详情</h4>
+                <div class="query-card__body">
+                    <div class="query-card__input-row">
+                        <input type="text" class="query-card__input" id="q_xhsWork" placeholder="输入小红书作品链接或 ID">
+                        <button class="query-card__btn query-card__btn--xhs" onclick="doQuery('xhsWork')">查询</button>
+                    </div>
+                    <div class="query-card__result" id="r_xhsWork"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <p class="footer__text">AI 热点雷达 · Powered by RedFox Data API</p>
+        <p class="footer__sub">数据每日自动更新 · 仅供参考</p>
+    </div>
+</footer>
+
+<!-- 内嵌数据占位符，由 site_builder.py 替换 -->
+<script id="inlineData" type="application/json">__DATA_PLACEHOLDER__</script>
+<script src="app.js"></script>
+</body>
+</html>
